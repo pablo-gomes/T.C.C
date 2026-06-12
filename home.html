@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+    <aside id="sidebar">
+        <img src="/img/minimizar.png" alt="" class="minimizar" id="sidebarMinimizar">
+        <img src="/img/logo2.png" class="logo" href="home.html">
+        <nav>
+            <a href="#Inicio"><img ínicio="inicio" src="/img/home.png" alt="">Inicio</a>
+            <a href="#Atividade"><img ínicio="atividade" src="/img/quebracabeça.png" alt="">Atividade</a>
+            <a href="#Desempenho"><img ínicio="desempenho" src="/img/grafico.png" alt="">Desempenho</a>
+            <a href="#Perfil"><img ínicio="perfil" src="/img/user.png" alt="">Perfil</a>
+            <a href="#Configurações"><img ínicio="configurações" src="/img/configuracoes.png" alt="">Configurações</a>
+        </nav>
+    </aside>
+    <main>
+        <header>
+            <div class="box1">
+                <h1>Olá, Pablo 👋</h1>
+                <p>Vamos aprender inglês hoje?</p>
+            </div>
+            <img src="/img/foto perfil.jpg" alt="">
+        </header>
+        <section>
+            <div class="box2">
+                <p>Escolha uma atividade para continuar sua jornada.</p>
+                <div class="info">
+                    <img src="/img/categoria1.png" alt="">
+                    <div>
+                        <h2>Continue de onde parou</h2>
+                        <h1>Corpo Humano</h1>
+                        <progress value="70" max="90"></progress>
+                        <form>
+                            <span>70% concluido</span>
+                            <button>Continuar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <img id="dino" src="/img/dinooriginal.png" alt="" class="dino" style="cursor:pointer;">
+        </section>
+        <div class="box3">
+            <h1>Categorias</h1>
+            
+            <div class="flexbox">
+                <div>
+                    <img src="/img/categoria1.png" alt="">
+                    Corpo Humano
+                </div>
+                <div>
+                    <img src="/img/categoria2.png" alt="">
+                    Cores
+                </div>
+                <div>
+                    <img src="/img/categoria3.png" alt="">
+                    Animais
+                </div>
+            </div>
+            <div class="flexbox">
+                <div>
+                    <img src="/img/categoria4.png" alt="">
+                    Emoções
+                </div>
+                <div>
+                    <img src="/img/categoria5.png" alt="">
+                    Frutas
+                </div>
+                <div>
+                    <img src="/img/categoria6.png" alt="">
+                    Casa
+                </div>
+            </div>
+        </div>
+    </main>
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const btnMinimizar = document.getElementById('sidebarMinimizar');
+
+    if (sidebar && btnMinimizar) {
+        btnMinimizar.addEventListener('click', () => {
+            sidebar.classList.toggle('aside--minimizado');
+        });
+    }
+</script>
+
+<script>
+    (function () {
+        const dino = document.getElementById('dino');
+        if (!dino) return;
+
+        const originalSrc = '/img/dinooriginal.png';
+        const damagedSrc = '/img/dino machucado.png';
+        const durationMs = 1000;
+
+        let isSwitching = false;
+
+        dino.addEventListener('click', () => {
+            if (isSwitching) return;
+            isSwitching = true;
+
+            dino.classList.remove('dino--pulo');
+            // força reflow para garantir que a animação reinicie sempre que clicar
+            void dino.offsetWidth;
+            dino.classList.add('dino--pulo');
+
+            dino.src = damagedSrc;
+
+
+            setTimeout(() => {
+                dino.src = originalSrc;
+                isSwitching = false;
+            }, durationMs);
+        });
+    })();
+</script>
+</body>
+
+</html>
